@@ -28,6 +28,10 @@
 	172.16.0.0/12	172.16.0.0-172.31.255.255
 	192.168.0.0/16
 
+# Дамп компутеров домена
+	cd ~/tools/adidnsdump
+	pipenvshell
+	/home/whoami/.local/share/virtualenvs/adidnsdump-KoGlWxSx/bin/adidnsdump -u 'ghp.lc\adroot' -p ad3b435b51404eeaad3b435b51404ee:69340d2702f1466751d7d61fa1177e9b ad0
 	
 * DNS resolver
   
