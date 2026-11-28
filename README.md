@@ -31,7 +31,7 @@
 # Дамп компутеров домена
 	cd ~/tools/adidnsdump
 	pipenvshell
-	/home/whoami/.local/share/virtualenvs/adidnsdump-KoGlWxSx/bin/adidnsdump -u 'ghp.lc\adroot' -p ad3b435b51404eeaad3b435b51404ee:69340d2702f1466751d7d61fa1177e9b ad0
+	/home/whoami/.local/share/virtualenvs/adidnsdump-KoGlWxSx/bin/adidnsdump -u 'ggggl.lc\adroot' -p nt:lm ad0
 	
 * DNS resolver
   
