@@ -23,6 +23,23 @@
 	dnsrecon -d bank.htb -a -n 192.168.2.37 -(dns server)	(Метод «прямого запроса»: Запрашивает у конкретного DNS-сервера полную копию его зоны для домена.)
 	sudo masscan -iL ~/Pol/subnets -p 22,445,9090,3306,5432 --rate 10000 --wait 5 -oL ~/Pol/open.txt
 
+	
+	****************
+	sudo masscan -iL ~/Pol/subnets -p 22,445,9090,3306,5432 --rate 10000 --wait 5 --banners --adapter-ip 192.168.200.235 --adapter-mac bc-24-11-aa-69-6a --router-mac bc-24-11-c4-43-36 -oL ~/Pol/open.txt
+	Обычно достаточно указать —adapter-mac (MAC-адрес отправителя, то есть сетевого интерфейса) 
+ 	и --router-mac (MAC назначения на L2 — шлюза/роутера или целевого хоста).
+	ip link show eth0 - свой
+	ip route | grep default
+	arp -n | grep 192.168.200.1
+	****************
+	sudo masscan -iL ~/Pol/subnets -p 22,445,9090,3306,5432 --rate 10000 --wait 5 -oB scan.bin
+
+	# Шаг 2: конвертация в XML
+	masscan --readscan scan.bin -oX scan.xml
+
+	# Шаг 3: конвертация в list
+	masscan --readscan scan.bin -oL scan.txt
+	
 # Частные сети subnet
 	10.0.0.0/8
 	172.16.0.0/12	172.16.0.0-172.31.255.255
