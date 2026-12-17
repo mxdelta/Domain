@@ -45,7 +45,9 @@
 	172.16.0.0/12	172.16.0.0-172.31.255.255
 	192.168.0.0/16
 	
-# sudo nmap -Pn -n -p445 -T4 --min-rate 1000 192.168.0.0/16 -oG nmap_445.gnmap
+# 	
+	sudo nmap -Pn -n -p445 -T4 --min-rate 1000 192.168.0.0/16 -oG nmap_445.gnmap
+	sudo nmap -Pn -n -p 445,139,135,3389 -T4 --min-rate 1000 192.168.0.0/16 -oG nmap_ports.gnmap
 
 # Дамп компутеров домена
 	cd ~/tools/adidnsdump
