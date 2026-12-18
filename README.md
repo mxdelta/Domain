@@ -32,6 +32,12 @@
 	ip route | grep default
 	arp -n | grep 192.168.200.1
 	****************
+	sudo masscan 192.168.0.0/24 -p 445,21,22,23,9090,9091,80,443 --rate 10000 --wait 5 -oL open.txt
+	sudo nmap -Pn -n -p 445,21,22,23,9090,9091,80,443 -T4 --min-rate 1000 --open 192.168.0.0/24 -oG nmap_445.gnmap
+	fping -ag 192.168.0.0/24 2>/dev/null
+
+	????????sudo masscan 192.168.0.0/24 -p 445,21,22,23,9090,9091,80,443 --router-mac c4-6e-1f-71-ec-16 --adapter-mac 08-00-27-5c-da-aa --rate 3000 --wait 5 -oL open.txt
+	
 	sudo masscan -iL ~/Pol/subnets -p 22,445,9090,3306,5432 --rate 10000 --wait 5 -oB scan.bin
 
 	# Шаг 2: конвертация в XML
