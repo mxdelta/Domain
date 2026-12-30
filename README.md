@@ -46,6 +46,12 @@
 	# Шаг 3: конвертация в list
 	masscan --readscan scan.bin -oL scan.txt
 
+**************************************************
+	sudo apt install naabu
+	go install -v github.com/projectdiscovery/mapcidr/cmd/mapcidr@latest
+	echo 'export PATH=$PATH:$HOME/go/bin' >> ~/.zshrc
+	source ~/.zshrc 
+	
 	mapcidr -cl 10.25.37.0/24 -skip-base -skip-broadcast -silent | sudo naabu -tp 100 -stats -v -s s -proxy socks5://127.0.0.1:1080
 	mapcidr -cl hosts.txt -skip-base -skip-broadcast -silent | sudo naabu -tp 100 -rate 2000 -stats -v (-s s -retries 10) -proxy socks5://127.0.0.1:1080
 # Частные сети subnet
