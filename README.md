@@ -45,7 +45,8 @@
 
 	# Шаг 3: конвертация в list
 	masscan --readscan scan.bin -oL scan.txt
-	
+
+	mapcidr -cl 10.25.37.0/24 -skip-base -skip-broadcast -silent | sudo naabu -tp 100 -stats -v -s s -proxy socks5://127.0.0.1:1080
 # Частные сети subnet
 	10.0.0.0/8
 	172.16.0.0/12	172.16.0.0-172.31.255.255
